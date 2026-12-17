@@ -837,6 +837,46 @@ body.noscroll{overflow:hidden}
 .hdsr{display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;column-gap:10px;align-items:center;text-align:left;padding:8px 12px;border-radius:12px;background:#fff;border:1px solid var(--line);border-left:4px solid #2d1932;font:inherit;color:#2d1932;cursor:pointer}
 .hdsr .cn{grid-row:1/3;background:#2d1932;color:var(--gold);border-radius:999px;padding:2px 9px;font-size:12.5px;font-weight:900}
 .hdsr b{font-size:15px}.hdsr small{grid-column:2;font-size:12px;color:var(--muted);font-weight:700}.hdsr i{grid-row:1/3;grid-column:3;font-style:normal;font-size:20px;color:var(--gold2)}
+
+/* v8 白話化 */
+.psum{background:#fff;border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:16px;padding:14px 16px}.psum span{display:block;font-size:12.5px;font-weight:900;color:var(--gold2);letter-spacing:.06em;margin-bottom:4px}.psum p{font-size:15px;line-height:1.85}
+.hdq .q.split small{font-size:11.5px;line-height:1.4}
+.cdl{display:flex;flex-direction:column;gap:12px}
+.cdc{background:#fff;border:1px solid var(--line);border-top:5px solid var(--c);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 4px 14px rgba(45,25,50,.07)}
+.cdh{display:flex;align-items:center;gap:12px;color:#2d1932}.cdh .cshape{width:34px;height:34px;border-radius:10px}.cdh div{flex:1}.cdh b{display:block;font-size:18px;font-weight:900}.cdh small{font-size:12.5px;color:var(--muted);font-weight:700}.cdh i{font-style:normal;font-size:22px;color:var(--gold2)}
+.cdc>p{font-size:14.5px;line-height:1.75}
+.cdr span{display:block;font-size:12px;font-weight:900;color:var(--gold2);letter-spacing:.06em;margin-bottom:6px}.cdr>div{display:flex;flex-wrap:wrap;gap:6px}
+.xwhy{background:#faf6ee;border:1px dashed #d8c9a8;border-radius:14px;padding:12px 14px}.xwhy>b{display:block;font-size:14.5px;margin-bottom:4px}.xwhy p{font-size:13.5px;line-height:1.75;color:#4a3a4d}.xwhy p b{color:#2d1932}
+.xgrp{display:flex;flex-direction:column;gap:8px}.xgh{display:flex;align-items:baseline;gap:8px;padding-left:4px}.xgh b{font-size:16px;font-weight:900}.xgh small{font-size:12.5px;font-weight:700;color:var(--muted)}
+.xgrp.p .xgh b{color:#2d1932}.xgrp.d .xgh b{color:#c4372b}
+.xrow{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;text-align:left;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;font:inherit;color:#2d1932;cursor:pointer}
+.xrow .xn{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;font-family:var(--mark);font-size:26px;background:#2d1932;color:var(--gold)}.xgrp.d .xrow .xn{background:#c4372b;color:#fff}
+.xrow small{display:block;font-size:11.5px;font-weight:800;color:var(--muted)}.xrow b{display:block;font-size:17px;font-weight:900;margin:1px 0}.xrow p{font-size:13.5px;line-height:1.6;color:#4a3a4d}.xrow i{font-style:normal;font-size:20px;color:var(--gold2)}
+
+.x4{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.x4l{grid-column:1/-1;display:flex;align-items:baseline;gap:8px;margin-top:6px;padding:0 4px}.x4l b{font-size:15.5px;font-weight:900}.x4l span{font-size:12.5px;font-weight:700;color:var(--muted)}.x4l.p b{color:#2d1932}.x4l.d b{color:#c4372b}
+.c4.x{padding:14px 10px 16px;gap:3px}.c4.x small{font-size:12px;letter-spacing:.06em;opacity:.9;font-weight:700}.c4.x b{font-size:46px;margin:2px 0}.c4.x strong{font-size:17px}.c4.x em{font-size:12px;font-weight:800;opacity:.95;padding:2px 10px;border-radius:999px;background:rgba(255,255,255,.14);margin-top:2px}
+.c4.x i{font-style:normal;font-size:12.5px;line-height:1.55;opacity:.88;margin-top:6px;text-align:center}
+
+/* v11 精緻化 */
+hd-nb{white-space:nowrap;font:inherit;color:inherit}
+#hdresult p,#hdresult small,#hdresult em,#hdresult i,#hdsheet p{text-wrap:pretty}
+#hdresult h2,#hdresult .title,#hdresult .sub,#hdsheet .shquote{text-wrap:balance}
+#hdresult .panel{padding-left:22px;padding-right:22px}
+#hdresult .lead,#hdresult .cdc>p,#hdresult .psum p,#hdresult .angle p{font-size:15px;line-height:1.85;letter-spacing:.02em;color:#3d2c42}
+#hdresult .sub{font-size:13.5px;line-height:1.75;max-width:30em;margin-left:auto;margin-right:auto}
+#hdresult .orn{margin:6px 0 2px}
+#hdresult .hdq .q{padding:13px 14px}#hdresult .hdq .q b{font-size:16px;line-height:1.4}
+#hdresult .hdq .q.split small{font-size:11.5px;letter-spacing:.02em}
+#hdresult .tlesson .ls{padding:14px 16px 14px 68px}#hdresult .tlesson .ls p{margin-top:2px;color:#4a3a4d}
+#hdresult .cdc{padding:16px 16px 14px;gap:12px}#hdresult .cdh b{font-size:18.5px;letter-spacing:.02em}
+#hdresult .cdr span,#hdresult .wl{letter-spacing:.08em}
+#hdresult .c4.x{border-radius:18px;box-shadow:0 8px 18px rgba(45,25,50,.2),inset 0 0 0 1px rgba(255,255,255,.08)}
+#hdresult .c4.x i{padding:0 4px}
+#hdresult .x4l{padding:0 2px;margin-top:10px}
+#hdresult .angle{padding:14px 16px;border-radius:16px}
+#hdresult .hdsum td{letter-spacing:.02em}
+#hdresult .yj>div{border-radius:14px}
 </style>
 </head>
 <body>
@@ -3237,20 +3277,20 @@ function hdCompute(utc){
 /* ---------- 人類圖文案 ---------- */
 const HD_TYPE={
  generator:{n:'生產者',en:'GENERATOR',pct:'約 37%',strat:'等待回應',sig:'滿足',ns:'挫敗',
-  d:'你身上有一台穩定的發電機（薦骨），做對的事情時，能量可以一直供應下去。你不需要主動去找方向，生活會不斷丟題目給你，身體的第一個反應「嗯哼／嗯嗯」就是答案。',
-  tip:'先不要急著開瓶，等生活遞杯子給你。一件事讓你身體說「要！」，就放心喝；說不出喜歡的，再勉強也只會越喝越累。'},
+  d:'你的能量很持久，做對的事情時可以一直做下去。你不需要主動去找方向，生活會不斷丟題目給你，身體的第一個反應「嗯哼／嗯嗯」就是答案。',
+  tip:'先不要急著自己找事做，等機會或問題來到面前。身體很想做的，就放心投入；身體沒感覺的，硬做只會越來越累。'},
  mg:{n:'顯示生產者',en:'MANIFESTING GENERATOR',pct:'約 33%',strat:'等待回應，行動前先告知',sig:'滿足、平靜',ns:'挫敗、憤怒',
-  d:'你有生產者的持久能量，又有顯示者的速度，常常一次開好幾個副本、跳過步驟直接做。多工不是問題，問題是做之前有沒有先回應、有沒有告訴身邊的人。',
-  tip:'你是可以同時點三杯的人，跳著喝沒關係。只是要記得：先確認身體真的想要，再跟身邊的人說一聲你要換杯了。'},
+  d:'你有生產者的持久能量，又有顯示者的速度，常常一次做好幾件事、跳過步驟直接做。多工不是問題，問題是做之前有沒有先回應、有沒有告訴身邊的人。',
+  tip:'你可以同時做好幾件事，跳著做也沒關係。只是要記得：先確認身體真的想做，再跟身邊的人說一聲你要換方向了。'},
  manifestor:{n:'顯示者',en:'MANIFESTOR',pct:'約 9%',strat:'行動前先告知',sig:'平靜',ns:'憤怒',
   d:'你是天生的發起人，靈感來了就能直接推動事情發生，不需要等任何人允許。你的能量是一陣一陣的，衝完需要休息；最大的阻力常常來自別人「被你嚇到」。',
-  tip:'你是那個帶大家開第一瓶的人。開之前說一句「我要開了喔」，阻力會少一半，你也能平靜地做自己。'},
+  tip:'你很會帶頭開始新的事。動手前先跟身邊的人說一聲，阻力會少一半，你也能比較平靜地做自己。'},
  projector:{n:'投射者',en:'PROJECTOR',pct:'約 20%',strat:'等待邀請',sig:'成功',ns:'苦澀',
   d:'你最強的能力是看懂人、看懂系統，常常一眼看出別人卡在哪裡。你不是用蠻力工作的人，而是引導者。被認可、被邀請時給的建議最有份量；沒被邀請就給，常常換來冷淡。',
-  tip:'你是吧台後面最懂酒的人，但要等客人開口問。被看見、被邀請時再出手，你的一句話比別人做十件事還有用；也記得累了就早點下班。'},
+  tip:'你很會看懂別人，但建議要等對方開口問再給。被看見、被邀請時再出手，你的一句話很有份量；也記得累了就早點休息。'},
  reflector:{n:'反映者',en:'REFLECTOR',pct:'約 1%',strat:'等待一個月亮週期（約 28 天）再做大決定',sig:'驚喜',ns:'失望',
-  d:'你九個能量中心都是開放的，像一面鏡子，能映照出環境和身邊的人健不健康。待在對的地方、對的人身邊，你會閃閃發光；環境不對，你會比誰都先感覺到。',
-  tip:'你是會反映整間酒館氣氛的人。重要的決定不用急，給自己一整個月亮週期慢慢品，找信任的人聊一聊，答案會自己浮出來。'}
+  d:'你九個能量中心都是開放的，很能感受環境和身邊的人狀態好不好。待在對的地方、對的人身邊，你會閃閃發光；環境不對，你會比誰都先感覺到。',
+  tip:'你很容易被環境影響，所以待在讓你舒服的地方很重要。重要的決定不用急，給自己一個月慢慢想，找信任的人聊一聊，答案會清楚。'}
 };
 const HD_AUTH={
  emotional:{n:'情緒權威',d:'你的情緒會像波浪一樣起伏。當下的「好想要」或「完全不要」都不是最終答案，等情緒走過一輪、心情平穩下來時還是想要，才是真的。',how:'重大決定至少睡一晚，最好等幾天；別在最嗨或最低潮時答應任何事。'},
@@ -3262,7 +3302,7 @@ const HD_AUTH={
  mental:{n:'環境權威',d:'你的決定需要對的環境和對的人。頭腦不是用來做決定，而是用來討論、整理的；去不同的地方、跟不同的人聊，答案會變得清楚。',how:'重大決定前換個環境走走，找幾個信任的人當「共鳴板」，聽自己在哪個地方、說哪句話時最放鬆。'},
  lunar:{n:'月循環權威',d:'月亮大約 28 天繞地球一圈，會依序經過你的所有閘門。你需要走完一個完整的循環，才能從不同角度看清一件事。',how:'重大決定給自己一個月，期間跟不同的人聊、記下每天的感受，月底再回頭看。'}
 };
-const HD_LINE={1:['研究者','需要先把基礎打穩、把資料查清楚，心裡才踏實。'],2:['隱士','有天生的才華，需要獨處的空間；常常被別人「叫出來」才發現自己的能力。'],3:['烈士','從嘗試和犯錯中學習，跌倒不是失敗，而是你發現什麼行得通的方式。'],4:['機會者','靠人脈與友誼打開機會，熟人圈是你最大的資源。'],5:['異端者','別人很容易把期待投射在你身上，你擅長在關鍵時刻提出實際的解法。'],6:['角色楷模','人生前段像 3 爻一樣試錯，中段退到屋頂觀察，最後活成別人的榜樣。']};
+const HD_LINE={1:['研究者','需要先把基礎打穩、把資料查清楚，心裡才踏實。'],2:['隱士','有天生的才華，需要獨處的空間；常常被別人「叫出來」才發現自己的能力。'],3:['烈士','從嘗試和犯錯中學習，跌倒不是失敗，而是你發現什麼行得通的方式。'],4:['機會者','靠人脈與友誼打開機會，熟人圈是你最大的資源。'],5:['異端者','別人很容易把期待投射在你身上，你擅長在關鍵時刻提出實際的解法。'],6:['角色楷模','年輕時多嘗試、多犯錯，中年退一步觀察，後半生成為別人的榜樣。']};
 const HD_PNAME={'1/3':'研究者／烈士','1/4':'研究者／機會者','2/4':'隱士／機會者','2/5':'隱士／異端者','3/5':'烈士／異端者','3/6':'烈士／角色楷模','4/6':'機會者／角色楷模','4/1':'機會者／研究者','5/1':'異端者／研究者','5/2':'異端者／隱士','6/2':'角色楷模／隱士','6/3':'角色楷模／烈士'};
 const HD_CINFO={
  head:{n:'頭腦中心',t:'靈感與疑問',on:'你常常有固定的思考方式與靈感來源，想法穩定、不容易被別人帶著跑。',off:'你很容易被別人的問題吸引，替不屬於你的事情煩惱。記得問自己：這真的是我要想的問題嗎？'},
@@ -3505,7 +3545,7 @@ function hdBodygraph(r){
   let shapes='';for(const c in HD_CENTERS)shapes+=`<g class="hcn" data-hdc="${c}" role="button" tabindex="0" aria-label="${HD_CINFO[c].n}，${r.defined.has(c)?'有定義':'開放'}">${hdShape(c,r.defined.has(c)?HD_COL[c]:'#fff',r.defined.has(c)?'rgba(45,25,50,.5)':'#d6cdbf')}</g>`;
   return `<svg class="bodyg" viewBox="0 0 400 610" aria-label="互動能量圖，點閘門、通道或中心看解說">${chs}${shapes}${gts}</svg>`;
 }
-const HD_NICK={generator:'發電機',mg:'多工火箭',manifestor:'開路先鋒',projector:'引導者',reflector:'月亮之鏡'};
+const HD_NICK={generator:'穩定實踐者',mg:'多工實踐者',manifestor:'開創者',projector:'引導者',reflector:'觀察者'};
 const HD_CORDER=['head','ajna','throat','g','heart','spleen','sp','sacral','root'];
 const HD_FLOW={
  generator:[['等','生活丟來邀約、問題或機會'],['聽','身體第一時間是「嗯哼」還是「嗯嗯」'],['做','只投入讓你有反應的事']],
@@ -3561,7 +3601,7 @@ function hdHTML(){
       <a class="q" href="#h-hda"><small>內在權威</small><b>${A.n}</b></a>
       <a class="q" href="#h-hdp"><small>人生角色</small><b>${pk} ${PN}</b></a>
       <a class="q" href="#h-hdc"><small>定義</small><b>${D[0]}</b></a>
-      <div class="q split"><div><small>做對了</small><b>${T.sig}</b></div><div><small>偏離了</small><b>${T.ns}</b></div></div>
+      <div class="q split"><div><small>走對路時常感到</small><b>${T.sig}</b></div><div><small>走偏時常感到</small><b>${T.ns}</b></div></div>
     </div>
     ${r.timeUnknown?'<p class="note2">＊沒有確切出生時間，以中午 12 點估算，內在權威、人生角色與部分閘門可能不同。</p>':''}
     <div class="drink hdd"><svg width="40" height="48" viewBox="0 0 40 48" aria-hidden="true"><path d="M8 18H32L29 42Q28.7 45 25.6 45H14.4Q11.3 45 11 42Z" fill="#eac063" fill-opacity=".9"/><path d="M6 6H34L29 42Q28.7 45 25.6 45H14.4Q11.3 45 11 42Z" fill="none" stroke="#f5ecd9" stroke-width="2" stroke-linejoin="round"/></svg><div><span class="dl0">Tequila 想對你說</span><p>${T.tip}</p></div></div>
@@ -3585,26 +3625,31 @@ function hdHTML(){
     <div class="scene"><span class="wl">情境練習</span><p>${A2.ex}</p></div>
   </section>
   <section class="panel fade" aria-labelledby="h-hdp">${idx(4)}
-    <p class="eyebrow">PROFILE</p><h2 id="h-hdp">人生角色 ${pk}「${PN}」</h2>
+    <p class="eyebrow">PROFILE</p><h2 id="h-hdp">人生角色 ${pk}<hd-nb>「${PN}」</hd-nb></h2>
     <p class="lead" style="text-align:center">${P2.theme}</p>
     <div class="lines6h" aria-label="六條爻線">${[1,2,3,4,5,6].map(l=>`<div class="${l===r.prof[0]?'p':l===r.prof[1]?'d':''}"><span>${l}</span><b>${HD_LINE[l][0]}</b>${l===r.prof[0]?'<em>個性</em>':l===r.prof[1]?'<em>設計</em>':'<em>&nbsp;</em>'}</div>`).join('')}</div>
     <div class="missgrid">
       <div class="mc wc" style="--c:#2d1932;--fg:#eac063;--lab:#2d1932"><div class="mt"><span class="mn">${r.prof[0]}</span><div class="mh"><b>${HD_LINE[r.prof[0]][0]}</b><small>個性・你意識得到的自己</small></div></div><div class="mb"><p>${HD_LINE[r.prof[0]][1]}</p></div></div>
       <div class="mc wc" style="--c:#c4372b;--fg:#fff;--lab:#c4372b"><div class="mt"><span class="mn">${r.prof[1]}</span><div class="mh"><b>${HD_LINE[r.prof[1]][0]}</b><small>設計・身體與潛意識的你</small></div></div><div class="mb"><p>${HD_LINE[r.prof[1]][1]}</p></div></div>
     </div>
-    ${tabs('hp',[['love','關係'],['work','工作'],['lesson','人生功課']],'','人生角色深入')}
-    ${panel('hp','love',fc('love','在關係裡','LOVE',P2.love),true)}${panel('hp','work',fc('work','在工作上','CAREER',P2.work))}${panel('hp','lesson',fc('task','你的人生功課','LESSON',P2.lesson))}
+    <div class="psum"><span>${pk} 的你，生活裡常是這樣</span><p>在感情裡，${P2.love}工作上，你${P2.work.replace(/^適合/,'適合')}給自己的一句話：${P2.lesson}</p></div>
   </section>
   <section class="panel fade" aria-labelledby="h-hdc">${idx(5)}
     <p class="eyebrow">CENTERS</p><h2 id="h-hdc">九大能量中心</h2>
-    <p class="sub">有顏色＝你穩定的能量；白色＝開放，容易吸收別人的能量。</p>
+    <p class="sub">有顏色＝有通道連到，是你穩定的能量；白色＝開放，容易感受別人的能量。點方塊切換。</p>
     <div class="ctabs" role="tablist" aria-label="選擇能量中心">${HD_CORDER.map(cbtn).join('')}</div>
-    ${HD_CORDER.map(cpan).join('')}
+    ${HD_CORDER.map(c=>{const on=r.defined.has(c),I=HD_CINFO[c],cc=chs.filter(k=>{const [x,y]=k.split('-').map(Number);return HD_GC[x]===c||HD_GC[y]===c;}),gs=gatesIn(c);return `<div role="tabpanel" id="tp-hc-${c}" aria-labelledby="tb-hc-${c}" tabindex="0" data-panel="hc:${c}"${c===first?'':' hidden'}><div class="cdc" style="--c:${on?HD_COL[c]:'#cfc6b8'}"><div class="cdh"><span class="cshape" style="--c:${on?HD_COL[c]:'#fff'}"></span><div><b>${I.n}・${on?'有定義':'開放'}</b><small>${I.t}</small></div></div>
+      <p>${on?I.on:I.off}</p>
+      ${on?'':`<div class="bubble2"><span>開放中心常出現的內心話</span>${HD_CNS[c]}</div>`}
+      ${cc.length?`<div class="cdr"><span>連到這裡的通道・點了看解說</span><div>${cc.map(k=>`<button type="button" class="cchip full" data-hdch="${k}"><b>${k}</b>${HD_CHN[k][0]}</button>`).join('')}</div></div>`:''}
+      ${gs.length?`<div class="cdr"><span>你在這裡的閘門・點了看解說</span><div>${gs.map(hdChip).join('')}</div></div>`:'<p class="note2">你在這裡沒有啟動的閘門。</p>'}</div></div>`;}).join('')}
   </section>
   <section class="panel fade" aria-labelledby="h-hdx">${idx(6)}
     <p class="eyebrow">LIFE PURPOSE</p><h2 id="h-hdx">你這一生的四個關鍵字</h2>
-    <div class="recipe"><span>你的人生配方</span><p>用「<b>${HD_GATE[r.pers[0].gate][0]}</b>」活出自己，靠「<b>${HD_GATE[r.pers[1].gate][0]}</b>」站穩腳步，<br>身體裡帶著「<b>${HD_GATE[r.desg[0].gate][0]}</b>」的動力，和「<b>${HD_GATE[r.desg[1].gate][0]}</b>」在背後撐著你。</p></div>
-    <div class="cross4">${HD_CROSS.map(([t,k,s2,e],i)=>{const a=k==='p'?r.pers[i%2]:r.desg[i%2];return `<button type="button" class="c4 ${k}" data-hdg="${a.gate}" data-role="${i}"><small>${e}</small><b>${a.gate}</b><strong>${HD_GATE[a.gate][0]}</strong><em>${t}</em></button>`;}).join('')}</div>
+    <p class="sub">這四個數字，是太陽和地球在兩個時間點落在的閘門。太陽影響最大，所以它們就是你這一生最主要的主題。點卡片看解說。</p>
+    <div class="x4">
+      ${[['p','出生那一刻','你感覺得到的自己',0],['d','出生前約 88 天','身體默默在做的事',2]].map(([k,when,what,o])=>`<div class="x4l ${k}"><b>${when}</b><span>${what}</span></div>${[0,1].map(j=>{const i=o+j,a=k==='p'?r.pers[j]:r.desg[j],C=HD_CROSS[i];return `<button type="button" class="c4 x ${k}" data-hdg="${a.gate}" data-role="${i}"><small>${j===0?'☉ 太陽':'⊕ 地球'}</small><b>${a.gate}</b><strong>${HD_GATE[a.gate][0]}</strong><em>${C[0]}</em><i>${HD_GATE[a.gate][1]}</i></button>`;}).join('')}`).join('')}
+    </div>
     <div class="angle"><span>${ang[0]}</span><p>${ang[1]}</p></div>
   </section>
   <section class="panel fade" aria-labelledby="h-hdg">${idx(7)}
@@ -3615,7 +3660,8 @@ function hdHTML(){
       <tr><th>內在權威</th><td>${A.n}</td></tr>
       <tr><th>人生角色</th><td>${pk} ${PN}</td></tr>
       <tr><th>定義</th><td>${D[0]}</td></tr>
-      <tr><th>成功／偏離</th><td>${T.sig}／${T.ns}</td></tr>
+      <tr><th>走對時的感覺</th><td>${T.sig}</td></tr>
+      <tr><th>走偏時的感覺</th><td>${T.ns}</td></tr>
       <tr><th>人生四閘門</th><td><span class="tg p">${r.pers[0].gate} ${HD_GATE[r.pers[0].gate][0]}</span><span class="tg p">${r.pers[1].gate} ${HD_GATE[r.pers[1].gate][0]}</span><span class="tg d">${r.desg[0].gate} ${HD_GATE[r.desg[0].gate][0]}</span><span class="tg d">${r.desg[1].gate} ${HD_GATE[r.desg[1].gate][0]}</span><small>${ang[0]}</small></td></tr>
       <tr><th>有定義中心</th><td>${defs.length?defs.map(c=>`<span class="tg on" style="--c:${HD_COL[c]}">${cin(c)}</span>`).join(''):'無'}</td></tr>
       <tr><th>開放中心</th><td>${opens.length?opens.map(c=>`<span class="tg">${cin(c)}</span>`).join(''):'無'}</td></tr>
@@ -3672,14 +3718,27 @@ function hdOpen(kind,id,from,role){
     sh.addEventListener('click',e=>{if(e.target.closest('[data-shclose]'))return hdClose();const b=e.target.closest('[data-hdg],[data-hdch],[data-hdc]');if(b){e.preventDefault();hdOpen(b.dataset.hdg?'g':b.dataset.hdch?'ch':'c',b.dataset.hdg||b.dataset.hdch||b.dataset.hdc);}});}
   if(from)HD_LAST=from;
   const body=sh.querySelector('.shbody');body.innerHTML=kind==='g'?hdSheetGate(+id,role):kind==='ch'?hdSheetCh(id):hdSheetC(id);
-  const h=body.querySelector('.sht b');if(h)h.id='shttl';body.scrollTop=0;sh.querySelector('.shp').scrollTop=0;
+  hdPolish(body);const h=body.querySelector('.sht b');if(h)h.id='shttl';body.scrollTop=0;sh.querySelector('.shp').scrollTop=0;
   document.querySelectorAll('.bodyg .sel').forEach(x=>x.classList.remove('sel'));
   const sel=kind==='g'?`.bodyg [data-hdg="${id}"]`:kind==='ch'?`.bodyg [data-hdch="${id}"]`:`.bodyg [data-hdc="${id}"]`;document.querySelectorAll(sel).forEach(x=>x.classList.add('sel'));
   sh.classList.add('on');document.body.classList.add('noscroll');setTimeout(()=>sh.querySelector('.shp').focus(),30);
 }
 function hdClose(){const sh=$('#hdsheet');if(!sh)return;sh.classList.remove('on');document.body.classList.remove('noscroll');if(HD_LAST&&HD_LAST.focus)HD_LAST.focus();}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#hdsheet.on'))hdClose();});
-function hdRender(){const w=$('#hdresult');w.innerHTML=hdHTML();w.querySelectorAll('.fade').forEach((s,i)=>s.style.setProperty('--i',i));}
+
+/* 人類圖文字整理：拿掉句號、避免最後一行只剩一個字 */
+function hdPolish(root){if(!root)return;
+  const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement&&!n.parentElement.closest('svg,script,style,.hdnosp')?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT});
+  const ns=[];while(tw.nextNode())ns.push(tw.currentNode);
+  ns.forEach(n=>{let t=n.nodeValue;if(t.indexOf('。')<0)return;
+    t=t.replace(/。(?=\s*[」』）)])/g,'').replace(/。\s*$/,'').replace(/。(?=\s*\S)/g,'，');n.nodeValue=t;});
+  root.querySelectorAll('p,small,em,i,strong,b,li,td,.shquote,.bubble2').forEach(el=>{if(el.querySelector('p,div,li,button,svg')||el.dataset.pol)return;
+    const last=[...el.childNodes].reverse().find(x=>x.nodeType===3&&x.nodeValue.trim());if(!last)return;
+    const t=last.nodeValue.replace(/\s+$/,'');const ch=[...t];if(ch.length<6)return;
+    const k=Math.min(4,ch.length-2),head=ch.slice(0,ch.length-k).join(''),tail=ch.slice(ch.length-k).join('');
+    const sp=document.createElement('hd-nb');sp.textContent=tail;last.nodeValue=head;last.after(sp);el.dataset.pol='1';});
+}
+function hdRender(){const w=$('#hdresult');w.innerHTML=hdHTML();hdPolish(w);w.querySelectorAll('.fade').forEach((s,i)=>s.style.setProperty('--i',i));}
 (function(){
   const f=$('#hdf');if(!f)return;
   const ys=$('#hy'),ms=$('#hm'),ds=$('#hd'),hs=$('#hh'),mis=$('#hmi'),cs=$('#hc');
