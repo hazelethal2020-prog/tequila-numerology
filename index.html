@@ -3560,7 +3560,7 @@ const LINE_URL='https://lin.ee/StcUFOO';
 const PLANS={
  premium:['PREMIUM READING 深度解析','$199'],
  y27:Y27_BONUS?[`${SOON_YEAR} 靈數運勢書（加碼預購）`,'$199']:[`${SOON_YEAR} 靈數運勢書`,'$299'],
- duo:['靈數雙享包（深度解析＋運勢書）','$398'],
+ duo:['靈數雙享包（深度解析＋運勢書）',Y27_BONUS?'$398':'$444'],
  human:['真人靈數解讀 30 分鐘','$500']
 };
 function buyMsg(k){
@@ -3582,7 +3582,7 @@ function pricingHTML(){
     <div class="plans">
       ${card('premium',{price:'$199',desc:`你的 ${cs} 完整深度解析・12 個章節`,list:['核心解析、優點與盲點','人生歷程、要找回的神性、活出圓滿的自己','愛情、人際與號碼適配、事業財運','身心健康與能量、守護神、幸運物與專屬水晶','Tequila 寫給你的一封信'],btn:'LINE 購買'})}
       ${card('y27',{hot:true,pre:true,...(Y27_BONUS?{tag:'好評加碼',old:'$299',price:'$199',unit:'加碼到 12/31'}:{tag:'新上線',price:'$299'}),desc:`${SOON_YEAR} 一整年的靈數運勢`,list:['整年主題、愛情工作財運、宜忌','12 個月流月重點與衝刺月','年度塔羅牌、幸運色與水晶','一封給明年的你的信'],btn:Y27_BONUS?'LINE 預購':'LINE 購買'})}
-      ${card('duo',{tag:'最划算',hot:true,old:'$498',price:'$398',desc:'深度解析＋運勢書一起帶走',list:[`${cs} 完整深度解析`,`${SOON_YEAR} 靈數運勢書`,'兩組序號一次給你'],btn:'LINE 購買雙享包'})}
+      ${card('duo',{tag:'最划算',hot:true,old:'$498',price:Y27_BONUS?'$398':'$444',desc:'深度解析＋運勢書一起帶走',list:[`${cs} 完整深度解析`,`${SOON_YEAR} 靈數運勢書`,'兩組序號一次給你'],btn:'LINE 購買雙享包'})}
       ${card('human',{price:'$500',unit:'30 分鐘',desc:'Tequila 本人為你解讀',list:['針對你現在卡住的事深入聊','幫你排出最該先補的能量與水晶','送 PREMIUM 深度解析序號','加 $100 再送運勢書'],btn:'LINE 預約'})}
     </div>
     <p class="vipnote">✦ 年度 VIP、專屬運勢年訂的酒友，直接送你兩組序號，私訊 Tequila 領取。</p>
