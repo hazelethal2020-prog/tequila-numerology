@@ -102,7 +102,8 @@ select,input[type=number],input[type=text]{height:46px;font-size:16px;border:1px
 .drink{display:flex;gap:12px;align-items:center;background:var(--plum);color:var(--ink);border-radius:14px;padding:12px 14px}
 .drink svg{flex:none}
 .drink b{color:var(--gold)}
-.drink p{font-size:14px;line-height:1.6}
+.drink{--ink:#f5ecd9;--muted:#c4b4c8}
+.drink p{font-size:14px;line-height:1.6;color:var(--ink)}
 .drink .dl0{font-size:12px;letter-spacing:.16em;color:var(--muted)}
 
 /* 幸運色：整格上色＋閃閃水晶 */
@@ -236,6 +237,7 @@ select,input[type=number],input[type=text]{height:46px;font-size:16px;border:1px
 .soon .veil .spk:nth-child(9){left:40%;top:90%;width:12px;height:12px;animation-delay:1.9s}
 .soon .veil .spk:nth-child(10){left:78%;top:34%;width:10px;height:10px;animation-delay:2.3s}
 .soon .veil .launch{display:inline-block;padding:5px 14px;border-radius:999px;font-weight:900;font-size:14px;letter-spacing:.12em;color:#fff;background:linear-gradient(110deg,#a65fd6,#d96fae,#a65fd6);background-size:200% 100%;animation:launchShine 3s linear infinite;box-shadow:0 4px 14px rgba(166,95,214,.35)}
+.soon.soonp{min-height:300px}.soon.soonp .veil b{font-size:18px;letter-spacing:.04em}
 .soon .veil .pre{font-size:13px;color:#8a3f7a;font-weight:700}
 @keyframes launchShine{to{background-position:-200% 0}}
 @media (prefers-reduced-motion:reduce){.soon .veil .spk{animation:none;opacity:.8}.soon .veil .launch{animation:none}}
@@ -399,7 +401,7 @@ select,input[type=number],input[type=text]{height:46px;font-size:16px;border:1px
 .cs b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:14px;background:#fff;border:2px solid #e1d8c9;color:#9a8c9e}
 .cs small{font-size:10.5px;color:var(--muted);white-space:nowrap}
 .cs.past b{border-color:color-mix(in srgb,var(--c) 50%,#fff);color:#5f4e64}
-.cs.on b{background:var(--c);border-color:var(--c);color:#fff;box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 25%,transparent);transform:scale(1.15)}
+.cs.on b{background:var(--c);border-color:color-mix(in srgb,var(--c) 70%,#2d1932);color:var(--fg,#fff);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 25%,transparent);transform:scale(1.15)}
 .cs.on small{color:var(--ink);font-weight:700}
 .yj .yes{border-top:4px solid #3d8b57}.yj .no{border-top:4px solid var(--red)}
 .yj h4{display:flex;align-items:center;gap:6px}
@@ -1223,6 +1225,40 @@ hd-nb{white-space:nowrap;font:inherit;color:inherit}
 @media (min-width:1000px){#myview{display:grid;grid-template-columns:minmax(0,470px) minmax(0,1fr);gap:28px;align-items:start;width:min(1120px,calc(100vw - 64px));margin-left:calc((100% - min(1120px,calc(100vw - 64px)))/2)}#myview[hidden]{display:none}#mycol{padding-top:22px}}
 @media (min-width:1000px){.myh{position:sticky;top:min(20px,calc(100vh - var(--sh,800px) - 20px))}}
 @media (prefers-reduced-motion:reduce){.mstar{animation:none;opacity:.7}.mywr,.mygl,.mywv *,.myshn,.mycore *,.mynm h2,.myqe,.myqb::after{animation:none!important;transition:none!important}.myshn,.myqb::after,.mycore .myi::after{display:none}}
+
+/* 購買訊息視窗 */
+#buysheet{border:0;padding:0;margin:auto auto 0;width:100%;max-width:520px;background:transparent;color:#2d1932}
+#buysheet::backdrop{background:rgba(20,8,24,.62)}
+#buysheet .bsp{position:relative;background:#f6f1e7;border-radius:22px 22px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;box-shadow:0 -10px 30px rgba(0,0,0,.35)}
+#buysheet h3{font-size:19px;font-weight:900;padding-right:40px}
+#buysheet .bss{font-size:14px;color:#5f4e64;line-height:1.6}
+#buysheet textarea{width:100%;font:inherit;font-size:15px;line-height:1.6;border:1.5px solid #ddd3c3;border-radius:12px;padding:10px 12px;background:#fff;color:#2d1932;resize:none}
+#buysheet .bsst{font-size:14px;font-weight:700;min-height:1.5em}#buysheet .bsst.ok{color:#1d6b3a}#buysheet .bsst.no{color:#b8452f}
+#buysheet .bsb{display:grid;grid-template-columns:1fr 1.3fr;gap:10px}
+#buysheet .bscp,#buysheet .bsln{min-height:50px;border-radius:999px;display:grid;place-items:center;font-weight:900;font-size:15px;text-decoration:none}
+#buysheet .bscp{background:#fff;border:1.5px solid #2d1932;color:#2d1932}
+#buysheet .bsln{background:#06c755;color:#fff;border:0}
+#buysheet .bsn{font-size:13px;color:#5f4e64;line-height:1.6}
+#buysheet .bsx{position:absolute;right:10px;top:10px;width:44px;height:44px;border:0;background:none;font-size:26px;color:#5f4e64;border-radius:50%}
+#buysheet .bsx:focus-visible,#buysheet .bscp:focus-visible,#buysheet .bsln:focus-visible{outline:3px solid #eac063;outline-offset:2px}
+/* 回來時的提示 */
+.backbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;background:#fff7e2;border:1px solid #eac063;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.5}
+.backbar b{font-weight:900}.backbar button{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid #2d1932;background:#fff;color:#2d1932;font-weight:700;font-size:14px}
+.backbar button.pri{background:#2d1932;color:#eac063;border-color:#2d1932}
+
+/* 瑪雅曆：v14 評論修正 */
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.myfab{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));z-index:6;transform:translateX(-50%);white-space:nowrap;box-shadow:0 4px 0 #1c0f20,0 10px 28px rgba(0,0,0,.5);transition:transform .3s,opacity .3s}.myfab.off{opacity:0;pointer-events:none;transform:translate(-50%,140%)}body.myhas .myfab{display:none}
+#myview .mymg button:focus-visible,#myview .myac button:focus-visible,#myview .myqb:focus-visible,#myview .myqf:focus-visible,#myview .mytb button:focus-visible,#myview .mymall:focus-visible{outline:3px solid #eac063;outline-offset:3px}
+.mymg.cl>button.mx{display:none}.mymg.cl{grid-template-columns:repeat(4,1fr)}
+.mymgh{font-size:13.5px;color:#dccbdc;text-align:center;margin-top:6px}
+.mymall{display:block;margin:0 auto;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(234,192,99,.55);background:none;color:#eac063;font-weight:700;font-size:14px}
+[aria-invalid=true]{border-color:var(--red)!important;box-shadow:0 0 0 2px rgba(184,69,47,.25)}
+.myend{align-items:center;text-align:center}
+.myeb{display:flex;align-items:center;gap:16px;text-align:left}.myeb .myi.big{width:84px;height:84px}.myeb b{display:block;font-size:24px;font-weight:900}.myeb small{font-size:14px;color:var(--muted)}
+.myask{width:100%;display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:8px;padding:16px;border-radius:16px;background:var(--plum);color:#f5ecd9}
+.myask p{font-size:14.5px;line-height:1.7;color:#d9c8dc}.myask p b{color:#eac063;font-size:16px}
+body[data-mode=maya]:not(.myhas) .dock{transform:translateY(120%);opacity:0;pointer-events:none}
 </style>
 </head>
 <body>
@@ -1242,7 +1278,8 @@ hd-nb{white-space:nowrap;font:inherit;color:inherit}
 <form id="f" class="panel" autocomplete="off" novalidate>
   <span class="idx" aria-hidden="true">✦</span>
   <h2>輸入你的生日</h2>
-  <p class="sub">請用國曆（西元）生日。資料只在你的裝置上計算，不會被送出或儲存。</p>
+  <p class="sub">請用國曆（西元）生日。資料只在你的裝置上計算，不會送出；這支手機會記住你的生日，回來兌換序號時直接打開結果。</p>
+  <div id="backbar" hidden></div>
   <div class="r3">
     <label>出生年<input id="by" type="number" inputmode="numeric" min="1920" placeholder="西元年"></label>
     <label>月<select id="bm"><option value="">月</option></select></label>
@@ -1250,6 +1287,7 @@ hd-nb{white-space:nowrap;font:inherit;color:inherit}
   </div>
   <p class="msg" id="msg" role="alert" hidden></p>
   <button type="submit" class="go">算我的生命靈數</button>
+  <button type="button" class="linkbtn" id="haveserial">已經有序號？</button>
 </form>
 
 <div id="result" tabindex="-1"></div>
@@ -1278,12 +1316,14 @@ hd-nb{white-space:nowrap;font:inherit;color:inherit}
 
 <div id="myview" hidden>
 <section class="myh" id="mystage" aria-label="瑪雅曆盤"></section>
+<p class="vh" id="mylive" aria-live="polite"></p>
+<button type="button" class="go myfab" data-mygo="1">輸入生日，找你的印記 ↓</button>
 <div id="mycol">
 <form id="myf" class="panel" autocomplete="off" novalidate>
   <span class="idx myn" aria-hidden="true"><svg viewBox="-16 -12 32 24"><circle cx="0" cy="0" r="2.500"/></svg></span>
   <p class="eyebrow">YOUR SEAL</p>
   <h2>找到你的瑪雅印記</h2>
-  <p class="sub">只要國曆（西元）生日就可以<br>資料只在你的裝置上計算，不會送出或儲存</p>
+  <p class="sub">只要國曆（西元）生日就可以<br>資料只在你的裝置上計算，不會送出；這支手機會記住，下次直接打開</p>
   <div class="r3">
     <label>出生年<input id="my" type="number" inputmode="numeric" min="1920" placeholder="西元年"></label>
     <label>月<select id="mm"><option value="">月</option></select></label>
@@ -1803,20 +1843,28 @@ by.addEventListener('change',()=>fillDays(bd,+by.value,+bm.value));
 
 function readDate(yEl,mEl,dEl){
   const y=+yEl.value,m=+mEl.value,d=+dEl.value;
-  if(!y||!m||!d) return {err:'請把年、月、日都填好。'};
-  if(y<1920||y>THIS_Y) return {err:`出生年請填 1920 到 ${THIS_Y} 之間的西元年。`};
-  if(d>new Date(y,m,0).getDate()) return {err:`${y} 年 ${m} 月沒有 ${d} 日，請再確認一次。`};
+  if(!y) return {err:'請填出生年（西元）。',f:yEl};
+  if(!m) return {err:'請選出生月份。',f:mEl};
+  if(!d) return {err:'請選出生日期。',f:dEl};
+  if(!Number.isInteger(y)||y<1920||y>THIS_Y) return {err:`出生年請填 1920 到 ${THIS_Y} 之間的西元年。`,f:yEl};
+  if(d>new Date(y,m,0).getDate()) return {err:`${y} 年 ${m} 月沒有 ${d} 日，請再確認一次。`,f:dEl};
+  if(new Date(y,m-1,d)>new Date()) return {err:'生日不能晚於今天，請再確認一次。',f:yEl};
   return {y,m,d};
 }
+/* 標出填錯的那一格，焦點移過去 */
+function markDate(els,r){els.forEach(e=>e.removeAttribute('aria-invalid'));if(r&&r.f){r.f.setAttribute('aria-invalid','true');r.f.focus();}}
 
 let S=null; // 目前結果
 $('#f').addEventListener('submit',e=>{
   e.preventDefault();
   const r=readDate(by,bm,bd);
+  markDate([by,bm,bd],r.err?r:null);
   if(r.err){msg.textContent=r.err;msg.hidden=false;return;}
   msg.hidden=true;
   S={...r,...calc(r.y,r.m,r.d),year:THIS_Y,month:THIS_M};
   render();
+  try{localStorage.setItem('tq_num_last',JSON.stringify({y:r.y,m:r.m,d:r.d}));}catch(_){}
+  const bb=$('#backbar');if(bb)bb.hidden=true;
   const R=$('#result');
   R.focus({preventScroll:true});
   R.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
@@ -2314,7 +2362,7 @@ function idFront(x,d){
   barcode(x,40,470,270,56,d.seed,`${String(S.y).slice(2)}${d.mmdd} ${S.chain.join('')} ${S.life}${S.life}${S.life}`);
   x.fillStyle='#2d1932';x.font=`50px ${ANTON}`;x.textAlign='left';x.fillText('CERTIFIED 酒友',40,610);
   // 貼紙與印章
-  sticker(x,232,428,170,58,.06,'#2d1932','#eac063',[['LIMITED EDITION',`400 20px ${ANTON}`],['NUMEROLOGY 2026',`13px ${TYPEW}`]],'#eac063');
+  sticker(x,232,428,170,58,.06,'#2d1932','#eac063',[['LIMITED EDITION',`400 20px ${ANTON}`],[`NUMEROLOGY ${NOW_YEAR}`,`13px ${TYPEW}`]],'#eac063');
   stamp(x,290,118,62,'✦ TEQUILA ✦ AUTHORIZED READER ','酒友','#b8452f',.25);
   sticker(x,960,585,150,44,-.05,'#b8452f','#fff',[[`LUCKY ${LUCK[S.life].name}`,`700 20px ${SANS}`]]);
   // 簽名 logo
@@ -2649,6 +2697,8 @@ function drawLogo(x,img,X,Y,h,align){const w=h*LR;if(align==='right')X-=w;if(ali
 
 /* 流年開放設定：OPEN 是已公開的年份，SOON 是「待公開」的年份。明年要開放時改這兩行。 */
 const OPEN_YEAR=2026,SOON_YEAR=2027;
+/* 現在該看的年份：到了 2027 年就預設看 2027 */
+const NOW_YEAR=THIS_Y>=SOON_YEAR?SOON_YEAR:OPEN_YEAR;
 
 const idx=n=>`<span class="idx" aria-hidden="true">${n}</span>`;
 const GEM='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10l5 6.5L12 21 2 9.5z" fill="currentColor"/><path d="M2 9.5h20M7 3l5 18 5-18M7 3l2.5 6.5L12 3l2.5 6.5L17 3" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1"/></svg>';
@@ -2771,7 +2821,7 @@ function ctaHTML(){
 }
 
 function render(){
-  S.ckey=comboKey(S);S.view=S.ckey;S.style='biz';S.year=OPEN_YEAR;S.month=THIS_Y===OPEN_YEAR?THIS_M:1;
+  S.ckey=comboKey(S);S.view=S.ckey;S.style='biz';S.year=NOW_YEAR;S.month=THIS_Y===NOW_YEAR?THIS_M:1;
   $('#result').innerHTML=`<div style="display:flex;flex-direction:column;gap:40px">${heroHTML()}${gridHTML()}${takeHTML()}${yearHTML()}${pairHTML()}<div id="paidwrap">${paidHTML()}</div>${redeemHTML()}${pricingHTML()}${ctaHTML()}</div>`;
   fillDays($('#pd'));
   animateHero();
@@ -2954,8 +3004,8 @@ R.addEventListener('click',async e=>{
   if(b.dataset.sv==='video') recordStory(b);
   if(b.dataset.sv==='png'){await storyFonts();const c=document.createElement('canvas');c.width=SW;c.height=SH;drawStory(c.getContext('2d'),DUR,1);saveFile(`Tequila_生命靈數${S.life}_限動.png`,await canvasBlob(c),'#svmsg');}
   if(b.dataset.sv==='text'){
-    const n=N[S.life],py=personalYear(S.m,S.d,OPEN_YEAR),out=$('#svmsg');
-    const txt=`我是生命靈數 ${S.life} 號人「${n.t}」✦ 對應塔羅：${n.tarot[1]}\n幸運色：${LUCK[S.life].name}・守護水晶：${LUCK[S.life].crys[0]}\n${OPEN_YEAR} 流年 ${py}「${PY[py][0]}」\n— 來算你的：Tequila 烈酒系塔羅師 IG @tarot_tequila`;
+    const n=N[S.life],py=personalYear(S.m,S.d,NOW_YEAR),out=$('#svmsg');
+    const txt=`我是生命靈數 ${S.life} 號人「${n.t}」✦ 對應塔羅：${n.tarot[1]}\n幸運色：${LUCK[S.life].name}・守護水晶：${LUCK[S.life].crys[0]}\n${NOW_YEAR} 流年 ${py}「${PY[py][0]}」\n— 來算你的：Tequila 烈酒系塔羅師 IG @tarot_tequila`;
     try{await navigator.clipboard.writeText(txt);out.className='dlmsg';out.textContent='已複製！貼到 IG 限動記得標註 @tarot_tequila';}
     catch(_){out.className='dlmsg';out.textContent='沒辦法自動複製，請長按下面的文字複製：';if(!$('#sharetxt')){const ta=document.createElement('textarea');ta.id='sharetxt';ta.className='sharetxt';ta.value=txt;ta.readOnly=true;out.after(ta);ta.select();}}
   }
@@ -2963,9 +3013,7 @@ R.addEventListener('click',async e=>{
 });
 R.addEventListener('click',e=>{
   const a=e.target.closest('a[data-buy]');
-  if(a&&S){const msg=buyMsg(a.dataset.buy);
-    try{navigator.clipboard.writeText(msg).then(()=>toast('✦ 已複製購買訊息，到 LINE 貼上傳給 Tequila 就好'),()=>toast('請在 LINE 輸入：購買靈數運勢'));}catch(_){toast('請在 LINE 輸入：購買靈數運勢');}
-  }
+  if(a&&S){e.preventDefault();buySheet(buyMsg(a.dataset.buy),'把這段訊息傳給 Tequila');}
   const g=e.target.closest('[data-go]');
   if(g){const t=$('#'+g.dataset.go);if(t){t.scrollIntoView({behavior:reduce?'auto':'smooth',block:g.dataset.go==='redeem'?'center':'start'});if(g.dataset.go==='redeem')setTimeout(()=>{const i=$('#serial');if(i)i.focus({preventScroll:true});},600);}}
 });
@@ -3266,7 +3314,7 @@ function yearBody(y,prem){
     const months=Array.from({length:12},(_,i)=>{const pm=reduce9(py+i+1),isNow=y===THIS_Y&&i+1===THIS_M;
       return `<button type="button" data-mon="${i+1}" class="${isNow?'now':''}" style="--c:${LUCK[pm].hex}" aria-pressed="${S.month===i+1}"><small>${isNow?'本月':(i+1)+' 月'}</small><b>${pm}</b><i>${PMX[pm][0]}</i></button>`;}).join('');
     const sel=S.month,spm=reduce9(py+sel);
-    const cyc=[1,2,3,4,5,6,7,8,9].map(k=>`<span class="cs${k<py?' past':''}${k===py?' on':''}" style="--c:${LUCK[k].hex}"><b>${k}</b><small>${PY[k][0].replace('年','')}</small></span>`).join('');
+    const cyc=[1,2,3,4,5,6,7,8,9].map(k=>`<span class="cs${k<py?' past':''}${k===py?' on':''}" style="--c:${LUCK[k].hex};--fg:${LUCK[k].fg}"><b>${k}</b><small>${PY[k][0].replace('年','')}</small></span>`).join('');
     const fc=(ic,t,en,txt)=>`<div class="fc"><div class="fh">${ICON[ic]}<div><b>${t}</b><small>${en}</small></div></div><p>${txt}</p></div>`;
     let body=`<div class="pyhero" style="--c:${L.hex};--fg:${L.fg}">
         <span class="pyn">${py}</span>
@@ -3290,12 +3338,30 @@ function yearBody(y,prem){
   if(prem){const i=body.indexOf('<div class="ebk">'),j=body.indexOf('</p></div>',i)+10;const blk=body.slice(i,j);body=body.slice(0,i)+body.slice(j)+blk;}
   return body;
 }
+/* 2027 還沒解鎖：流年數、主題、關鍵字免費看，愛情工作財運和 12 個月鎖在運勢書 */
+function yearPreview(y){
+  const py=personalYear(S.m,S.d,y),p=PY[py],X=PYX[py],L=LUCK[py];
+  const cyc=[1,2,3,4,5,6,7,8,9].map(k=>`<span class="cs${k<py?' past':''}${k===py?' on':''}" style="--c:${LUCK[k].hex};--fg:${LUCK[k].fg}"><b>${k}</b><small>${PY[k][0].replace('年','')}</small></span>`).join('');
+  return `<div class="pyhero" style="--c:${L.hex};--fg:${L.fg}">
+      <span class="pyn">${py}</span>
+      <div><small>${y} 流年數 ${py}</small><b>你的「${p[0]}」</b><span class="pk">${p[1]}</span></div>
+    </div>
+    <p class="lead">${p[2]}</p>
+    <div class="kw">${X.kw.map(k=>`<span>${k}</span>`).join('')}</div>
+    <div><span class="lh">九年循環・你在第 ${py} 年</span><div class="cycle2" aria-label="九年循環，目前在第 ${py} 年">${cyc}</div></div>
+    <div class="soon soonp"><div class="blur" aria-hidden="true">
+        <div class="months">${Array.from({length:12},(_,i)=>`<button type="button" tabindex="-1"><small>${i+1} 月</small><b>?</b></button>`).join('')}</div></div>
+      <div class="veil"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
+        <b>今年的愛情、工作、財運和 12 個月節奏</b><p>都在 ${y} 靈數運勢書：整年宜忌、每月重點與衝刺月、年度塔羅與水晶，還有一封給你的信。</p>
+        <a class="buy2" href="https://lin.ee/StcUFOO" target="_blank" rel="noopener" data-buy="y27">${Y27_BONUS?`購買 ${y} 運勢書 <s>$299</s> $199`:`購買 ${y} 運勢書 $299`}</a><button type="button" class="gobtn light" data-go="redeem">已經有序號？前往輸入 ↓</button></div></div>`;
+}
 function yearHTML(){
   const y=S.year;
   const y27ok=UNL.has('ALL')||UNL.has('Y27-ALL')||UNL.has('Y27-'+personalYear(S.m,S.d,SOON_YEAR));
-  const btns=`<div class="yrs" role="group" aria-label="選擇年份"><button type="button" data-yr="${OPEN_YEAR}" aria-pressed="${y===OPEN_YEAR}">${OPEN_YEAR} 年</button><button type="button" data-yr="${SOON_YEAR}" aria-pressed="${y===SOON_YEAR}">${SOON_YEAR} 年<span class="lk">${y27ok?'已解鎖':Y27_LIVE?'已上線':'預購中'}</span></button></div>`;
+  const btns=`<div class="yrs" role="group" aria-label="選擇年份"><button type="button" data-yr="${SOON_YEAR}" aria-pressed="${y===SOON_YEAR}">${SOON_YEAR} 年<span class="lk">${y27ok?'已解鎖':THIS_Y>=SOON_YEAR?'今年':Y27_LIVE?'已上線':'預購中'}</span></button><button type="button" data-yr="${OPEN_YEAR}" aria-pressed="${y===OPEN_YEAR}">${THIS_Y>OPEN_YEAR?'回顧 '+OPEN_YEAR:OPEN_YEAR+' 年'}</button></div>`;
   let body;
-  if(y===SOON_YEAR&&!y27ok){
+  if(y===SOON_YEAR&&!y27ok&&THIS_Y>=SOON_YEAR) body=yearPreview(y);
+  else if(y===SOON_YEAR&&!y27ok){
     body=`<div class="soon"><div class="blur" aria-hidden="true">
         <div class="pyhero" style="--c:#7a5784;--fg:#fff"><span class="pyn">?</span><div><small>${SOON_YEAR} 流年</small><b>你的「＿＿年」</b></div></div>
         <div class="months">${Array.from({length:12},(_,i)=>`<button type="button" tabindex="-1"><small>${i+1} 月</small><b>?</b></button>`).join('')}</div></div>
@@ -3578,7 +3644,7 @@ function pricingHTML(){
   return `<section class="panel fade" style="--i:6" aria-labelledby="h-price" id="pricep">${idx(7)}
     <p class="eyebrow">PRICING</p>
     <h2 id="h-price">解鎖更多的自己</h2>
-    <p class="sub">點按鈕會自動複製購買訊息並打開 Tequila 的 LINE，貼上送出就好。</p>
+    <p class="sub">點按鈕會顯示你的購買訊息，複製後打開 Tequila 的 LINE，貼上送出就好。</p>
     <div class="plans">
       ${card('premium',{price:'$199',desc:`你的 ${cs} 完整深度解析・12 個章節`,list:['核心解析、優點與盲點','人生歷程、要找回的神性、活出圓滿的自己','愛情、人際與號碼適配、事業財運','身心健康與能量、守護神、幸運物與專屬水晶','Tequila 寫給你的一封信'],btn:'LINE 購買'})}
       ${card('y27',{hot:true,pre:true,...(Y27_BONUS?{tag:'好評加碼',old:'$299',price:'$199',unit:'加碼到 12/31'}:{tag:'新上線',price:'$299'}),desc:`${SOON_YEAR} 一整年的靈數運勢`,list:['整年主題、愛情工作財運、宜忌','12 個月流月重點與衝刺月','年度塔羅牌、幸運色與水晶','一封給明年的你的信'],btn:Y27_BONUS?'LINE 預購':'LINE 購買'})}
@@ -3586,7 +3652,7 @@ function pricingHTML(){
       ${card('human',{price:'$500',unit:'30 分鐘',desc:'Tequila 本人為你解讀',list:['針對你現在卡住的事深入聊','幫你排出最該先補的能量與水晶','送 PREMIUM 深度解析序號','加 $100 再送運勢書'],btn:'LINE 預約'})}
     </div>
     <p class="vipnote">✦ 年度 VIP、專屬運勢年訂的酒友，直接送你兩組序號，私訊 Tequila 領取。</p>
-    <div class="steps"><div><b>1</b>點按鈕，自動複製購買訊息</div><div><b>2</b>貼到 LINE 傳給 Tequila 並付款</div><div><b>3</b>收到序號，回到第 6 區下方輸入就解鎖</div></div>
+    <div class="steps"><div><b>1</b>點按鈕，複製購買訊息</div><div><b>2</b>貼到 LINE 傳給 Tequila 並付款</div><div><b>3</b>收到序號，回到「輸入序號」就解鎖</div></div>
     <button type="button" class="gobtn light" data-go="redeem">已經有序號？前往輸入 ↑</button>
   </section>`;
 }
@@ -3605,6 +3671,27 @@ function redeemHTML(){
 }
 function renderRedeem(keepMsg){const w=$('#redeemwrap');if(!w)return;const m=$('#lockmsg'),mc=m?[m.className,m.textContent]:null;const t=document.createElement('div');t.innerHTML=redeemHTML();w.replaceWith(t.firstElementChild);if(keepMsg&&mc){const n=$('#lockmsg');n.className=mc[0];n.textContent=mc[1];}}
 function renderPricing(){renderRedeem(true);const w=$('#pricep');if(!w)return;const t=document.createElement('div');t.innerHTML=pricingHTML();const nw=t.firstElementChild;nw.classList.remove('fade');w.replaceWith(nw);}
+/* 購買／預約：先把訊息給客人看、確認複製成功，再打開 LINE */
+function buySheet(msg,title){
+  let d=$('#buysheet');
+  if(!d){d=document.createElement('dialog');d.id='buysheet';d.setAttribute('aria-labelledby','bsh');
+    d.innerHTML=`<div class="bsp"><button type="button" class="bsx" data-bs="x" aria-label="關閉">×</button>
+      <h3 id="bsh"></h3><p class="bss">三步完成：複製訊息 → 打開 LINE 貼上送出 → 付款後收到序號</p>
+      <textarea id="bsmsg" readonly rows="4" aria-label="要傳給 Tequila 的訊息"></textarea>
+      <p class="bsst" id="bsst" aria-live="polite"></p>
+      <div class="bsb"><button type="button" class="bscp" data-bs="cp">複製訊息</button><a class="bsln" href="${LINE_URL}" target="_blank" rel="noopener">打開 LINE 傳送 ↗</a></div>
+      <p class="bsn">通常營業時間內會回覆序號。序號輸入在結果頁的「輸入序號」，這支手機會記住你的生日，回來就找得到。</p></div>`;
+    document.body.appendChild(d);
+    d.addEventListener('click',e=>{const t=e.target;if(t===d||t.closest('[data-bs=x]')){d.close();return;}if(t.closest('[data-bs=cp]')&&d._copy)d._copy();});
+  }
+  const ta=d.querySelector('#bsmsg'),st=d.querySelector('#bsst');
+  d.querySelector('#bsh').textContent=title;ta.value=msg;st.className='bsst';st.textContent='';
+  const copyIt=()=>{const ok=()=>{st.className='bsst ok';st.textContent='✓ 已複製，打開 LINE 貼上送出就好';},no=()=>{st.className='bsst no';st.textContent='沒辦法自動複製，請長按上面的文字，全選後複製';ta.focus();ta.select();};
+    try{navigator.clipboard.writeText(msg).then(ok,no);}catch(_){no();}};
+  d._copy=copyIt;
+  if(d.showModal)d.showModal();else d.setAttribute('open','');
+  copyIt();
+}
 let toastT=0;
 function toast(msg){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');document.body.appendChild(t);}t.textContent=msg;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),4200);}
 function redeem(v){
@@ -4293,8 +4380,8 @@ function shareBirth(y,m,d){[['#by','#bm','#bd'],['#hy','#hm','#hd'],['#my','#mm'
     b=q('[data-tab],[data-hdbuy]');if(!b)return;
     if(b.dataset.tab){const [g,k]=b.dataset.tab.split(':');R2.querySelectorAll(`[data-tab^="${g}:"]`).forEach(x=>{x.setAttribute('aria-selected',x===b?'true':'false');x.tabIndex=x===b?0:-1;});R2.querySelectorAll(`[data-panel^="${g}:"]`).forEach(p=>p.hidden=p.dataset.panel!==`${g}:${k}`);
       if(g==='hc'){HDX.cen=k;const f=$('#hxc-cent .hxf');if(f)f.innerHTML=hdThumb('c',[k]);if(hxWide()&&!$('#hdsheet.on'))hxShow('c',[k]);}}
-    if(b.dataset.hdbuy){const I=HD.input,msg=`預約人類圖真人解讀 $1,500（1.5～2 小時）\n我是${HD_TYPE[HD.type].n} ${HD.prof.join('/')}（${I.y}/${I.mo}/${I.d} ${HD.timeUnknown?'時間不確定':String(I.h).padStart(2,'0')+':'+String(I.mi).padStart(2,'0')} ${I.city}）`;
-      try{navigator.clipboard.writeText(msg).catch(()=>{});}catch(err){}toast('已複製預約訊息，貼到 LINE 傳給 Tequila 就好');}
+    if(b.dataset.hdbuy){e.preventDefault();const I=HD.input,msg=`預約人類圖真人解讀 $1,500（1.5～2 小時）\n我是${HD_TYPE[HD.type].n} ${HD.prof.join('/')}（${I.y}/${I.mo}/${I.d} ${HD.timeUnknown?'時間不確定':String(I.h).padStart(2,'0')+':'+String(I.mi).padStart(2,'0')} ${I.city}）`;
+      buySheet(msg,'把這段預約訊息傳給 Tequila');}
   });
   // 分頁切換
   const MODE={num:['生命靈數','NUMEROLOGY','輸入國曆生日，看你的主命數、九宮格連線、空缺數補色水晶與 2027 流年，還能把自己做成一張靈數卡帶走。',''],
@@ -4371,18 +4458,21 @@ function myPair(){const a=mySeal(MY.o.main),{s:b,k}=MYX,R=myMatch(a,b,k?myTone(M
   return {a,b,R,N,lead,st};}
 function myPairHTML(part){const {a,b,R,N,lead,st}=myPair(),k=MYX.k,rn={same:'同一個印記',ana:'支持印記',anti:'挑戰印記',occ:'隱藏印記'}[R.kind]||(b===mySeal(MY.o.guide)?'引導印記':'');
   if(part==='top')return `<div class="mymo" style="--d:${62+(98-R.n)*2}px" aria-hidden="true"><i class="l"></i><i class="r"></i><span class="l">${myTile(a)}</span><span class="r">${myTile(b)}</span></div>
-    <p class="mymw"><span>你<b>${myN(a)}</b></span><span>${k?'對方':'他們'}<b>${k?myName(k):N}</b></span></p>
-    <div class="mymv"><strong>${R.n}</strong><div><b>${myLv(R.n)}</b><small>${[rn,k?`對方生日 ${MYX.by.join('/')}`:''].filter(Boolean).join('・')||'契合指數'}</small></div></div>`;
+    <p class="mymw"><span>你<b>${myN(a)}</b></span><span>${k?'對方':MYX.auto?'最合拍':'他們'}<b>${k?myName(k):N}</b></span></p>
+    <div class="mymv"><strong>${R.n}</strong><div><b>${myLv(R.n)}</b><small>${MYX.auto?'跟你最合拍的印記・點下面換一個':[rn,k?`對方生日 ${MYX.by.join('/')}`:''].filter(Boolean).join('・')||'契合指數'}</small></div></div>`;
   return `<h3>你跟${N}的相處</h3><dl class="mymb">${['相處輕鬆','一起做事','互相成長'].map((t,i)=>`<div><dt>${t}</dt><dd><i style="--w:${R.parts[i]}%"></i><b>${R.parts[i]}</b></dd></div>`).join('')}</dl>
     <p class="myld">${lead}</p>${mySteps(st)}<p class="mymq">分數先看兩個印記的關係，再看個性差多少<br>兩個人互相查，分數會一樣</p>`;}
-function myMatchHTML(){const L=myRank();if(!MYX)MYX={s:L.find(x=>x.s!==mySeal(MY.o.main)).s};
+function myMatchHTML(){const L=myRank();if(!MYX)MYX={s:L.find(x=>x.s!==mySeal(MY.o.main)).s,auto:1};
+  const sh=new Set([...L.slice(0,3),L[L.length-1]].map(x=>x.s));if(!MYX.auto)sh.add(MYX.s);
   return `<section class="panel myp" aria-labelledby="mymh">${myIdx(3)}<p class="eyebrow">MATCH</p><h2 id="mymh">契合指數</h2><p class="sub">輸入對方的生日，或直接點一個印記<br>對方的生日也只在你的裝置上計算</p>
-  <form id="mxf" autocomplete="off" novalidate><div class="r3"><label>對方出生年<input id="mxy" type="number" inputmode="numeric" min="1900" placeholder="西元年"></label><label>月<select id="mxm"><option value="">月</option>${[...Array(12)].map((_,i)=>`<option value="${i+1}">${i+1} 月</option>`).join('')}</select></label><label>日<select id="mxd"><option value="">日</option>${[...Array(31)].map((_,i)=>`<option value="${i+1}">${i+1} 日</option>`).join('')}</select></label></div>
+  <form id="mxf" autocomplete="off" novalidate><div class="r3"><label>對方出生年<input id="mxy" type="number" inputmode="numeric" min="1920" placeholder="西元年"></label><label>月<select id="mxm"><option value="">月</option>${[...Array(12)].map((_,i)=>`<option value="${i+1}">${i+1} 月</option>`).join('')}</select></label><label>日<select id="mxd"><option value="">日</option>${[...Array(31)].map((_,i)=>`<option value="${i+1}">${i+1} 日</option>`).join('')}</select></label></div>
   <p class="msg" id="mxmsg" role="alert" hidden></p><button type="submit" class="go">看我們的契合指數</button></form>
   <div class="myqf mymt" id="mymt"><div id="mymtop" aria-live="polite">${myPairHTML('top')}</div>
-    <div class="mymg" role="group" aria-label="20 個印記的契合指數">${L.map(x=>`<button type="button" data-mymx="${x.s}" aria-pressed="${x.s===MYX.s}">${myTile(x.s)}<small>${myN(x.s)}</small><b>${x.n}</b></button>`).join('')}</div>
+    <p class="mymgh">最合拍的 3 個，和最需要磨合的 1 個</p>
+    <div class="mymg cl" id="mymg" role="group" aria-label="20 個印記的契合指數">${L.map(x=>`<button type="button" data-mymx="${x.s}" class="${sh.has(x.s)?'':'mx'}" aria-pressed="${x.s===MYX.s}">${myTile(x.s)}<small>${myN(x.s)}</small><b>${x.n}</b></button>`).join('')}</div>
+    <button type="button" class="mymall" data-mymall="1" aria-controls="mymg" aria-expanded="false">看全部 20 個印記</button>
     <div id="mymtx">${myPairHTML('txt')}</div></div></section>`;}
-function myPick(x){MYX=x;$('#mymt').querySelectorAll('[data-mymx]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.mymx===x.s));
+function myPick(x){MYX=x;$('#mymt').querySelectorAll('[data-mymx]').forEach(b=>{b.setAttribute('aria-pressed',+b.dataset.mymx===x.s);if(+b.dataset.mymx===x.s)b.classList.remove('mx');});
   const T=$('#mymtop'),old=T.querySelector('.mymo').style.getPropertyValue('--d');T.innerHTML=myPairHTML('top');const o=T.querySelector('.mymo'),d=o.style.getPropertyValue('--d');if(!reduce){o.style.setProperty('--d',old);void o.offsetWidth;o.style.setProperty('--d',d);}
   const t=$('#mymtx');t.innerHTML=myPairHTML('txt');hdPolish(T);hdPolish(t);[T,t].forEach(e=>{e.classList.remove('in');void e.offsetWidth;e.classList.add('in');});}
 /* ---------- 瑪雅曆（星際瑪雅 13 月亮曆） ---------- */
@@ -4531,7 +4621,39 @@ function myResult(){const {m,d}=MY,box=c=>`<div class="myq" data-q="${c}">${myCa
   return `<section class="panel myp" aria-labelledby="myqt">${myIdx(1)}<p class="eyebrow">LIFE LESSON</p><h2 id="myqt">你的人生考題</h2><p class="sub">同一種事一直重複遇到，通常就是還沒學會的那一題</p>${box('q')}</section>
   <section class="panel myp" aria-labelledby="mywt">${myIdx(2)}<p class="eyebrow">LIFE & YEAR</p><h2 id="mywt">一生的方向，今年的主題</h2><p class="sub">一張看長久要走的路，一張看這一年的重點</p>${box('d')}${box('y')}
     ${m===2&&d===29?'<p class="howto"><b>2/29 生日</b><br>這套曆法裡 2/29 不另外算一天，跟 2/28 是同一個印記</p>':''}
-  </section>${myMatchHTML()}`;}
+  </section>${myMatchHTML()}${myEndHTML()}`;}
+function myEndHTML(){const k=MY.k,s=mySeal(k);
+  return `<section class="panel myp myend" aria-labelledby="myeh">${myIdx(5)}<h2 id="myeh">帶走你的印記</h2>
+    <div class="myeb">${myTile(s,'big')}<div><b>${myName(k)}</b><small>KIN ${k}・${MY_S[s][1]}</small></div></div>
+    <button type="button" class="go" data-mystory="1">存成 IG 限動圖片</button><p class="dlmsg" id="mysvmsg" aria-live="polite"></p>
+    <div class="myask"><p><b>想更懂自己的印記？</b><br>把你的印記傳給 Tequila，聊聊現在卡住的事</p><a class="buy2" href="${LINE_URL}" target="_blank" rel="noopener" data-mybuy="1">LINE 找 Tequila 聊印記</a></div>
+  </section>`;}
+/* 限動圖：1080×1920 */
+async function myStory(){const {k,y,m,d}=MY,s=mySeal(k),t=myTone(k),col=myCol(s),C=MY_C[col],W=1080,H=1920;
+  try{await document.fonts.load(`900 60px "Noto Sans TC"`,myName(k)+MY_S[s][1]+MY_S[s][2]+'我的瑪雅印記來找你的調性');}catch(_){}
+  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  const g=x.createRadialGradient(W/2,760,80,W/2,900,1200);g.addColorStop(0,'#4a2a55');g.addColorStop(.55,'#2d1932');g.addColorStop(1,'#140a18');x.fillStyle=g;x.fillRect(0,0,W,H);
+  let sd=k*97;const rn=()=>{sd=(sd*9301+49297)%233280;return sd/233280;};
+  for(let i=0;i<90;i++){const px=rn()*W,py=rn()*H,r=rn()*2.6+.6;x.fillStyle=`rgba(255,233,174,${.25+rn()*.6})`;x.beginPath();x.arc(px,py,r,0,7);x.fill();}
+  x.strokeStyle='rgba(234,192,99,.55)';x.lineWidth=3;x.strokeRect(54,54,W-108,H-108);x.strokeStyle='rgba(234,192,99,.25)';x.lineWidth=1.5;x.strokeRect(74,74,W-148,H-148);
+  x.textAlign='center';x.fillStyle='#eac063';x.font=`700 34px ${SANS}`;x.fillText('M A Y A   S E A L',W/2,220);
+  x.fillStyle='#f5ecd9';x.font=`900 64px ${SANS}`;x.fillText('我的瑪雅印記',W/2,310);
+  const cx=W/2,cy=760,R=250;x.save();x.shadowColor='rgba(234,192,99,.55)';x.shadowBlur=90;
+  const bg={r:['#d8604f','#8c1f1c','#3a0b10'],b:['#5f93d8','#1f4a8c','#0a1b3d'],y:['#f3cd68','#a8740f','#4c2c04'],w:['#fffdf6','#cfc3cf','#6e5f78']}[col];
+  const rg=x.createRadialGradient(cx-R*.28,cy-R*.48,10,cx,cy,R);rg.addColorStop(0,bg[0]);rg.addColorStop(.52,bg[1]);rg.addColorStop(1,bg[2]);x.fillStyle=rg;x.beginPath();x.arc(cx,cy,R,0,7);x.fill();x.restore();
+  x.strokeStyle='#eac063';x.lineWidth=6;x.beginPath();x.arc(cx,cy,R,0,7);x.stroke();x.strokeStyle='rgba(234,192,99,.5)';x.lineWidth=2;x.beginPath();x.arc(cx,cy,R+24,0,7);x.stroke();
+  const gc=col==='w'?'#2d1932':col==='y'?'#fff6dc':'#f8e3ad';
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="360" height="360"><g fill="none" stroke="${gc}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${MY_G[s].replace(/class="f"/g,`fill="${gc}" stroke="none"`)}</g></svg>`;
+  const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);try{await im.decode();x.drawImage(im,cx-180,cy-180,360,360);}catch(_){}
+  x.fillStyle='#fff3cf';x.font=`900 112px ${SANS}`;x.fillText(myName(k),W/2,1160);
+  x.fillStyle='#eac063';x.font=`700 40px ${SANS}`;x.fillText(`KIN ${k}・${MY_T[t][0]}調性・${C.n}色${C.t}`,W/2,1240);
+  x.fillStyle='#f5ecd9';x.font=`700 46px ${SANS}`;x.fillText(MY_S[s][1].split('、').join('  ✦  '),W/2,1340);
+  const wrap=(tx,mw)=>{const L=[];let l='';for(const ch of tx){if(x.measureText(l+ch).width>mw){L.push(l);l=ch;}else l+=ch;}if(l)L.push(l);return L;};
+  x.fillStyle='#d9c8dc';x.font=`500 40px ${SANS}`;wrap(MY_S[s][2],W-260).slice(0,3).forEach((l,i)=>x.fillText(l,W/2,1450+i*64));
+  x.fillStyle='rgba(234,192,99,.6)';x.fillRect(W/2-120,1660,240,2);
+  x.fillStyle='#eac063';x.font=`700 38px ${SANS}`;x.fillText('來找你的印記：Tequila 烈酒系塔羅師',W/2,1740);
+  x.fillStyle='#f5ecd9';x.font=`700 40px ${SANS}`;x.fillText('IG @tarot_tequila',W/2,1800);
+  const blob=await new Promise(r=>c.toBlob(r,'image/png'));saveFile(`Tequila_瑪雅印記_${myName(k)}_限動.png`,blob,'#mysvmsg');}
 function myDayHTML(){const [y,m,d]=MYSEL,k=myKin(y,m,d),s=mySeal(k),t=myTone(k),M=myMoon(y,m,d),R=myRel(k),td=MYSEL.join()===myToday.join(),w='日一二三四五六'[new Date(y,m-1,d).getDay()];
   return `${myBar(s,`${td?'今天・':''}${m}/${d}（${w}）`,myName(k),`KIN ${k}・${MY_S[s][1]}`)}<div class="mydb">
     ${R?`<p class="myr ${R[0]}"><b>${R[1]}日</b>${R[2]}</p>`:''}
@@ -4541,38 +4663,49 @@ function myDayHTML(){const [y,m,d]=MYSEL,k=myKin(y,m,d),s=mySeal(k),t=myTone(k),
 function myCal(){const [Y,M]=MYV,f=new Date(Y,M-1,1).getDay(),n=new Date(Y,M,0).getDate();let c='';
   for(let i=0;i<f;i++)c+='<span></span>';
   for(let d=1;d<=n;d++){const k=myKin(Y,M,d),s=mySeal(k),R=myRel(k),on=MYSEL.join()===[Y,M,d].join(),td=myToday.join()===[Y,M,d].join();
-    c+=`<button type="button" data-myd="${d}" class="${on?'on':''}${td?' td':''}${R?' r '+R[0]:''}" aria-pressed="${on}" aria-label="${M} 月 ${d} 日 ${myName(k)}${R?'，'+R[1]:''}"><em>${d}</em>${R?myTile(s):`<span class="myg ${myCol(s)}">${myGly(s)}</span>`}<small>${R?R[1].replace('銀河生日','生日'):''}</small></button>`;}
+    c+=`<button type="button" data-myd="${d}" tabindex="${d===(MYSEL[0]===Y&&MYSEL[1]===M?MYSEL[2]:1)?0:-1}" class="${on?'on':''}${td?' td':''}${R?' r '+R[0]:''}" aria-pressed="${on}" aria-label="${M} 月 ${d} 日 ${myName(k)}${R?'，'+R[1]:''}"><em>${d}</em>${R?myTile(s):`<span class="myg ${myCol(s)}">${myGly(s)}</span>`}<small>${R?R[1].replace('銀河生日','生日'):''}</small></button>`;}
   return `<div class="mycn"><button type="button" data-mym="-1" aria-label="上個月"></button><h3>${Y} 年 ${M} 月</h3><button type="button" data-mym="1" aria-label="下個月"></button></div>
     <div class="mywk" aria-hidden="true">${[...'日一二三四五六'].map(x=>`<span>${x}</span>`).join('')}</div><div class="mygr">${c}</div>`;}
 function myCalHTML(){return `<section class="panel myp mycal" aria-labelledby="mych">${myIdx(4)}<p class="eyebrow">DAILY SEAL</p><h2 id="mych">瑪雅日曆</h2><p class="sub">${MY?'亮起來的日子跟你的印記有關<br>點日期看那天適合做什麼':'點日期看那天適合做什麼<br>輸入生日後，跟你有關的日子會亮起來'}</p>
   <div class="mycd myd" id="myday" aria-live="polite">${myDayHTML()}</div><div id="mygrid">${myCal()}</div>
   ${MYV[0]!==myToday[0]||MYV[1]!==myToday[1]?'<button type="button" class="mytd" data-mytd="1">回到今天</button>':''}</section>`;}
-function myRender(){myInfo();$('#myres').innerHTML=MY?myResult():'';$('#mycalw').innerHTML=myCalHTML();hdPolish($('#myinfo'));hdPolish($('#myres'));hdPolish($('#mycalw'));}
+function myRender(){document.body.classList.toggle('myhas',!!MY);myInfo();$('#myres').innerHTML=MY?myResult():'';$('#mycalw').innerHTML=myCalHTML();hdPolish($('#myinfo'));hdPolish($('#myres'));hdPolish($('#mycalw'));}
 function myPaintCal(){$('#mycalw').innerHTML=myCalHTML();hdPolish($('#mycalw'));}
 (function(){const f=$('#myf');if(!f)return;const ys=$('#my'),ms=$('#mm'),ds=$('#md');
   for(let i=1;i<=12;i++)ms.add(new Option(i+' 月',i));
   const fill=()=>{const n=new Date(+ys.value||2000,+ms.value||1,0).getDate(),v=ds.value;ds.length=1;for(let i=1;i<=n;i++)ds.add(new Option(i+' 日',i));if(v&&v<=n)ds.value=v;};ms.addEventListener('change',fill);ys.addEventListener('input',fill);fill();
   MYV=[myToday[0],myToday[1]];MYSEL=[...myToday];myStageInit();myRender();myTurn(myKin(...myToday),0,0);hdPolish($('#mystory'));
   if('ResizeObserver' in window)new ResizeObserver(()=>$('#mystage').style.setProperty('--sh',$('#mystage').offsetHeight+'px')).observe($('#mystage'));
-  f.addEventListener('submit',e=>{e.preventDefault();const y=+ys.value,m=+ms.value,d=+ds.value,er=$('#mymsg');if(!(y>=1920&&y<=THIS_Y)||!m||!d){er.hidden=false;er.textContent='請填完整的出生年月日';return;}er.hidden=true;
-    const k=myKin(y,m,d),W=$('#mystage');MY={y,m,d,k,o:myOracle(k)};MYP='main';MYQ={};MYX=null;f.classList.add('done');$('#myview').classList.add('has');myRender();shareBirth(y,m,d);scrollTo({top:$('#myview').getBoundingClientRect().top+scrollY-10,behavior:reduce?'auto':'smooth'});
-    W.classList.add('spin');myTurn(k,reduce?0:720,2.3);setTimeout(()=>{W.classList.remove('spin');const c=$('#mycore');c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop');myBurst(W.querySelector('.mywh'),24);},reduce?0:2050);});
+  f.addEventListener('submit',e=>{e.preventDefault();const er=$('#mymsg'),rd=readDate(ys,ms,ds);markDate([ys,ms,ds],rd.err?rd:null);if(rd.err){er.hidden=false;er.textContent=rd.err;return;}er.hidden=true;const {y,m,d}=rd;
+    const k=myKin(y,m,d),W=$('#mystage');MY={y,m,d,k,o:myOracle(k)};try{localStorage.setItem('tq_my_last',JSON.stringify({y,m,d}));}catch(_){}MYP='main';MYQ={};MYX=null;f.classList.add('done');$('#myview').classList.add('has');myRender();shareBirth(y,m,d);scrollTo({top:$('#myview').getBoundingClientRect().top+scrollY-10,behavior:reduce?'auto':'smooth'});
+    W.classList.add('spin');myTurn(k,reduce?0:720,2.3);setTimeout(()=>{W.classList.remove('spin');const c=$('#mycore');c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop');myBurst(W.querySelector('.mywh'),24);$('#mylive').textContent=`你的主印記是${myName(k)}，KIN ${k}`;const t=$('#myb-main');if(t)t.focus({preventScroll:true});},reduce?0:2050);});
+  /* 表單不在畫面上時，底部浮出「輸入生日」 */
+  const fab=$('.myfab');if(fab&&'IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(en=>fab.classList.toggle('off',en.isIntersecting)),{rootMargin:'0px 0px -60px 0px'}).observe(f);
+  /* 回來時打開上次的瑪雅印記（生日記在這支手機上） */
+  try{const L=JSON.parse(localStorage.getItem('tq_my_last')||'null');
+    if(L&&L.y>=1920&&L.y<=THIS_Y&&L.m&&L.d){ys.value=L.y;ms.value=L.m;fill();ds.value=L.d;const k=myKin(L.y,L.m,L.d);MY={y:L.y,m:L.m,d:L.d,k,o:myOracle(k)};MYP='main';MYQ={};MYX=null;f.classList.add('done');$('#myview').classList.add('has');myRender();myTurn(k,0,0);}
+  }catch(_){}
   $('#f').addEventListener('submit',()=>{const y=+$('#by').value,m=+$('#bm').value,d=+$('#bd').value;if(y>=1920&&y<=THIS_Y&&m&&d)shareBirth(y,m,d);});
   const v=$('#myview');
+  v.addEventListener('keydown',e=>{const c=e.target.closest&&e.target.closest('[data-myd]');if(!c)return;const st={ArrowRight:1,ArrowLeft:-1,ArrowDown:7,ArrowUp:-7}[e.key],all=[...v.querySelectorAll('#mygrid [data-myd]')],i=all.indexOf(c);
+    let j=st!=null?i+st:e.key==='Home'?0:e.key==='End'?all.length-1:-2;if(j===-2)return;e.preventDefault();j=Math.max(0,Math.min(all.length-1,j));all.forEach((x,n)=>x.tabIndex=n===j?0:-1);all[j].focus();});
   v.addEventListener('keydown',e=>{const b=e.target.closest('[data-myp]');if(!b||!e.key.startsWith('Arrow'))return;const L=MY_POS.map(x=>x[0]),i=(L.indexOf(b.dataset.myp)+(/Right|Down/.test(e.key)?1:4))%5;e.preventDefault();$('#myb-'+L[i]).click();$('#myb-'+L[i]).focus();});
   v.addEventListener('change',e=>{if(!/^mx[ym]$/.test(e.target.id))return;const D=$('#mxd'),n=new Date(+$('#mxy').value||2000,+$('#mxm').value||1,0).getDate(),x=D.value;while(D.options.length>n+1)D.remove(n+1);for(let i=D.options.length;i<=n;i++)D.add(new Option(i+' 日',i));D.value=x<=n?x:'';});
-  v.addEventListener('submit',e=>{if(e.target.id!=='mxf')return;e.preventDefault();const y=+$('#mxy').value,m=+$('#mxm').value,d=+$('#mxd').value,er=$('#mxmsg');if(!(y>=1900&&y<=THIS_Y)||!m||!d){er.hidden=false;er.textContent='請填對方完整的出生年月日';return;}er.hidden=true;
+  v.addEventListener('submit',e=>{if(e.target.id!=='mxf')return;e.preventDefault();const E=[$('#mxy'),$('#mxm'),$('#mxd')],er=$('#mxmsg'),rd=readDate(...E);if(rd.err)rd.err=rd.err.replace('出生','對方的出生').replace('生日不能','對方的生日不能');markDate(E,rd.err?rd:null);if(rd.err){er.hidden=false;er.textContent=rd.err;return;}er.hidden=true;const {y,m,d}=rd;
     const k=myKin(y,m,d);myPick({s:mySeal(k),k,by:[y,m,d]});document.activeElement.blur();scrollTo({top:$('#mymt').getBoundingClientRect().top+scrollY-14,behavior:reduce?'auto':'smooth'});setTimeout(()=>myBurst($('#mymtop .mymo'),18),reduce?0:700);});
   v.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;
     if(b=q('[data-myp]')){MYP=b.dataset.myp;v.querySelectorAll('[data-myp]').forEach(x=>{const on=x===b;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;});myTurn(MY.o[MYP],0,1.1);const p=$('#mypp');p.innerHTML=myPosHTML(MYP);hdPolish(p);p.classList.remove('in');void p.offsetWidth;p.classList.add('in');return;}
     if(b=q('[data-mynx]')){const t=$('#myb-'+b.dataset.mynx);t.click();t.focus({preventScroll:true});scrollTo({top:$('#myview').getBoundingClientRect().top+scrollY-10,behavior:reduce?'auto':'smooth'});return;}
     if(b=q('[data-mymx]')){myPick({s:+b.dataset.mymx});return;}
-    if(b=q('[data-myd]')){MYSEL=[MYV[0],MYV[1],+b.dataset.myd];v.querySelectorAll('[data-myd]').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on);});const p=$('#myday');p.innerHTML=myDayHTML();hdPolish(p);p.classList.remove('in');void p.offsetWidth;p.classList.add('in');return;}
-    if(b=q('[data-mym]')){const t=new Date(MYV[0],MYV[1]-1+(+b.dataset.mym),1);MYV=[t.getFullYear(),t.getMonth()+1];const dir=b.dataset.mym;myPaintCal();$(`[data-mym="${dir}"]`).focus({preventScroll:true});return;}
+    if(b=q('[data-mymall]')){const g=$('#mymg'),op=g.classList.toggle('cl');b.setAttribute('aria-expanded',!op);b.textContent=op?'看全部 20 個印記':'收起來';$('.mymgh').textContent=op?'最合拍的 3 個，和最需要磨合的 1 個':'20 個印記，從最合拍排到最需要磨合';return;}
+    if(q('[data-mystory]')){myStory();return;}
+    if(q('[data-mybuy]')){e.preventDefault();const {y,m,d,k}=MY;buySheet(`想請 Tequila 解讀我的瑪雅印記\n我的主印記：KIN ${k} ${myName(k)}（${y}/${m}/${d}）`,'把這段訊息傳給 Tequila');return;}
+    if(b=q('[data-myd]')){MYSEL=[MYV[0],MYV[1],+b.dataset.myd];v.querySelectorAll('[data-myd]').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on);});const p=$('#myday');p.innerHTML=myDayHTML();hdPolish(p);p.classList.remove('in');void p.offsetWidth;p.classList.add('in');const pr=p.getBoundingClientRect();if(pr.top<70||pr.bottom>innerHeight-100)p.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});return;}
+    if(b=q('[data-mym]')){const t=new Date(MYV[0],MYV[1]-1+(+b.dataset.mym),1);MYV=[t.getFullYear(),t.getMonth()+1];MYSEL=MYV[0]===myToday[0]&&MYV[1]===myToday[1]?[...myToday]:[MYV[0],MYV[1],1];const dir=b.dataset.mym;myPaintCal();$(`[data-mym="${dir}"]`).focus({preventScroll:true});return;}
     if(b=q('[data-myflip]')){const c=b.dataset.myflip,w=b.parentElement;w.classList.add('out');setTimeout(()=>{MYQ[c]=true;w.innerHTML=myCard(c);hdPolish(w);w.classList.remove('out');w.classList.add('inn');w.querySelector('.myqf').focus({preventScroll:true});myBurst(w.querySelector('.myqh'),20);},reduce?0:260);return;}
     if(b=q('[data-myac]')){const on=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',on);b.closest('li').classList.toggle('op',on);return;}
     if(q('[data-mygo]')){f.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});ys.focus({preventScroll:true});return;}
-    if(q('[data-mytd]')){MYV=[myToday[0],myToday[1]];MYSEL=[...myToday];myPaintCal();return;}
+    if(q('[data-mytd]')){MYV=[myToday[0],myToday[1]];MYSEL=[...myToday];myPaintCal();const t=$('#mygrid [data-myd].td');if(t)t.focus({preventScroll:true});return;}
     if(q('[data-myedit]')){f.classList.remove('done');$('#myview').classList.remove('has');f.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});ys.focus({preventScroll:true});}});
 })();
 
@@ -4613,6 +4746,23 @@ function myPaintCal(){$('#mycalw').innerHTML=myCalHTML();hdPolish($('#mycalw'));
     if(!reduce){b.classList.remove('on');void b.offsetWidth;b.classList.add('on');salt();}
     setTimeout(()=>{tx.innerHTML=orig;b.classList.remove('on');busy=false;},reduce?1400:2200);
   });
+})();
+
+/* 回到頁面時：記得上次的生日，直接打開結果；已經有序號的入口 */
+(function(){
+  const go=()=>{const t=$('#redeem');if(t){t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});setTimeout(()=>{const i=$('#serial');if(i)i.focus({preventScroll:true});},reduce?0:600);}};
+  $('#haveserial').addEventListener('click',()=>{if(S){go();return;}msg.textContent='先輸入當初買序號時用的生日，算完就會看到「輸入序號」。';msg.hidden=false;by.focus();});
+  let last=null;try{last=JSON.parse(localStorage.getItem('tq_num_last')||'null');}catch(_){}
+  if(!last||!last.y||location.hash)return;
+  by.value=last.y;bm.value=last.m;fillDays(bd,last.y,last.m);bd.value=last.d;
+  const r=readDate(by,bm,bd);if(r.err)return;
+  S={...r,...calc(r.y,r.m,r.d),year:THIS_Y,month:THIS_M};render();
+  const bb=$('#backbar');
+  bb.className='backbar';bb.innerHTML=`<span>歡迎回來！已經幫你打開 <b>${r.y}/${r.m}/${r.d}</b> 的結果</span><button type="button" class="pri" data-bk="see">看結果 ↓</button><button type="button" data-bk="serial">輸入序號</button><button type="button" data-bk="forget">清除</button>`;bb.hidden=false;
+  bb.addEventListener('click',e=>{const k=(e.target.closest('[data-bk]')||{}).dataset;if(!k)return;
+    if(k.bk==='see')$('#result').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+    if(k.bk==='serial')go();
+    if(k.bk==='forget'){try{localStorage.removeItem('tq_num_last');}catch(_){}S=null;cancelAnimationFrame(storyRAF);$('#result').innerHTML='';SKY.boost(0);by.value='';bm.value='';bd.value='';bb.hidden=true;by.focus();}});
 })();
 
 </script>
